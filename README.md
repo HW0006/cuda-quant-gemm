@@ -65,7 +65,11 @@ If you omit `-DCMAKE_CUDA_ARCHITECTURES`, it builds for a broad set
 
 ## Status
 
-Built and run on an NVIDIA A10 (compute capability 8.6, CUDA 12.8).
+Built and run on an NVIDIA A10 (compute capability 8.6, CUDA 12.8) via a
+rented cloud instance. **That instance is not currently active** — it was
+terminated after verification to stop billing, so the results below are a
+record of a past run, not something currently live. To reproduce, rent any
+GPU with compute capability >= 6.1 and follow the Build steps above.
 
 `test_correctness`: naive and tiled kernels agree exactly (max abs diff 0,
 as expected — same int32 accumulation); int8-vs-FP32 quantization error is
