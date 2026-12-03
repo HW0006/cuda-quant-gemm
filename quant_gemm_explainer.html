@@ -1,0 +1,214 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Robot and the Shrinking Numbers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: a single notebook page (same family as the Trio/GRPO/NumPy explainers) (chalkboard in dark mode); each idea is one doodle plus two or three short sentences */
+:root {
+  --paper: #FDFDF9; --rule: #D6E4F2; --margin: #F2C2C2;
+  --ink: #2A2E39; --soft: #5E6573;
+  --blue: #2F6FD0; --green: #2C9455; --red: #D2463A; --yellow: #E9A91E; --purple: #7A5BC8;
+  --blue-fill: #DCE8FA; --green-fill: #DDF2E4; --red-fill: #FADEDA; --yellow-fill: #FCEFCB; --purple-fill: #E7E0F7;
+  --hand: "Patrick Hand", "Comic Sans MS", "Chalkboard SE", cursive;
+  --title: "Caveat", "Patrick Hand", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1E2B27; --rule: #263832; --margin: #4A3434; --ink: #EEEEE4; --soft: #B5BDB6;
+  --blue: #84B2F5; --green: #7FD39C; --red: #F59284; --yellow: #F5CF6B; --purple: #BBA7F2;
+  --blue-fill: #29405A; --green-fill: #24443A; --red-fill: #4D302E; --yellow-fill: #4A4128; --purple-fill: #3A3354;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #1E2B27; --rule: #263832; --margin: #4A3434; --ink: #EEEEE4; --soft: #B5BDB6;
+  --blue: #84B2F5; --green: #7FD39C; --red: #F59284; --yellow: #F5CF6B; --purple: #BBA7F2;
+  --blue-fill: #29405A; --green-fill: #24443A; --red-fill: #4D302E; --yellow-fill: #4A4128; --purple-fill: #3A3354;
+  color-scheme: dark; }
+body {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px);
+  color: var(--ink); font-family: var(--hand); font-size: 20px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 760px; margin: 0 auto; padding-block: 40px 72px; display: grid; gap: 52px; position: relative; }
+h1, h2 { font-family: var(--title); font-weight: 700; margin: 0; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
+h2 { font-size: 2.2rem; color: var(--blue); }
+p { margin: 0; max-width: 60ch; }
+section, header { display: grid; gap: 14px; }
+.sub { color: var(--soft); font-size: 1.15rem; }
+mark { background: var(--yellow-fill); color: inherit; padding: 0 4px; border-radius: 3px; }
+.say { font-family: ui-monospace, Menlo, monospace; font-size: .8em; background: var(--blue-fill); padding: 1px 6px; border-radius: 4px; }
+.doodle { overflow-x: auto; }
+.doodle svg { display: block; width: 100%; min-width: 520px; height: auto; color: var(--ink); }
+svg text { font-family: var(--hand); fill: var(--ink); font-size: 17px; }
+svg .small { font-size: 14px; fill: var(--soft); }
+svg .big { font-family: var(--title); font-size: 26px; font-weight: 700; }
+svg .ink { stroke: var(--ink); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+svg .f-paper { fill: var(--paper); }
+svg .f-blue { fill: var(--blue-fill); } svg .f-green { fill: var(--green-fill); } svg .f-red { fill: var(--red-fill); }
+svg .f-yellow { fill: var(--yellow-fill); } svg .f-purple { fill: var(--purple-fill); }
+svg .s-blue { stroke: var(--blue); } svg .s-green { stroke: var(--green); } svg .s-red { stroke: var(--red); }
+svg .t-blue { fill: var(--blue); } svg .t-green { fill: var(--green); } svg .t-red { fill: var(--red); } svg .t-purple { fill: var(--purple); }
+svg .solid-ink { fill: var(--ink); }
+svg .solid-yellow { fill: var(--yellow); } svg .solid-green { fill: var(--green); } svg .solid-red { fill: var(--red); }
+svg .dash { stroke-dasharray: 8 6; }
+.grown-up { border-top: 2px dashed var(--rule); padding-top: 24px; color: var(--soft); font-size: 1rem; display: grid; gap: 8px; }
+.grown-up b { color: var(--ink); font-weight: normal; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; }
+svg .grid { stroke: var(--soft); stroke-width: 1.2; fill: none; }
+svg .axis { stroke: var(--soft); stroke-width: 1.4; fill: none; }
+</style>
+
+<!-- shared "pencil wobble" filter for the doodles -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="3.2"/>
+  </filter>
+</svg>
+
+<main>
+  <header>
+    <h1>The Robot and the Shrinking Numbers</h1>
+    <p class="sub">How a computer multiplies giant grids of numbers faster, by making the numbers smaller and sharing the work.</p>
+  </header>
+
+  <section>
+    <h2>1. The biggest, most boring job</h2>
+    <p>Say you have two grids full of numbers, <b>A</b> and <b>B</b>. To get one answer box in the result grid <b>C</b>, you take a whole row from A and a whole column from B, multiply them pair by pair, and add it all up.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 230" role="img" aria-label="Grid A times grid B equals grid C. The top row of A and the left column of B are highlighted, feeding into the top-left box of C, which shows 19.">
+        <g filter="url(#wob)">
+          <rect x="40" y="60" width="50" height="50" class="ink f-blue"/><rect x="94" y="60" width="50" height="50" class="ink f-blue"/>
+          <rect x="40" y="114" width="50" height="50" class="ink f-paper"/><rect x="94" y="114" width="50" height="50" class="ink f-paper"/>
+          <rect x="230" y="60" width="50" height="50" class="ink f-blue"/><rect x="284" y="60" width="50" height="50" class="ink f-paper"/>
+          <rect x="230" y="114" width="50" height="50" class="ink f-blue"/><rect x="284" y="114" width="50" height="50" class="ink f-paper"/>
+          <rect x="420" y="60" width="50" height="50" class="ink f-yellow"/><rect x="474" y="60" width="50" height="50" class="ink f-paper"/>
+          <rect x="420" y="114" width="50" height="50" class="ink f-paper"/><rect x="474" y="114" width="50" height="50" class="ink f-paper"/>
+          <path d="M65,100 C65,160 420,170 440,100" class="ink s-blue dash" style="stroke-width:1.8"/>
+          <path d="M255,135 C190,160 460,175 445,100" class="ink s-blue dash" style="stroke-width:1.8"/>
+        </g>
+        <text x="65" y="85" text-anchor="middle" class="t-blue">7</text><text x="119" y="85" text-anchor="middle" class="t-blue">2</text>
+        <text x="65" y="140" text-anchor="middle" class="small">3</text><text x="119" y="140" text-anchor="middle" class="small">5</text>
+        <text x="255" y="85" text-anchor="middle" class="t-blue">1</text><text x="309" y="85" text-anchor="middle" class="small">4</text>
+        <text x="255" y="140" text-anchor="middle" class="t-blue">6</text><text x="309" y="140" text-anchor="middle" class="small">0</text>
+        <text x="445" y="90" text-anchor="middle" class="big t-red">19</text><text x="499" y="85" text-anchor="middle" class="small">28</text>
+        <text x="445" y="140" text-anchor="middle" class="small">33</text><text x="499" y="140" text-anchor="middle" class="small">12</text>
+        <text x="92" y="40" text-anchor="middle" class="big">A</text>
+        <text x="187" y="118" text-anchor="middle" class="big">×</text>
+        <text x="282" y="40" text-anchor="middle" class="big">B</text>
+        <text x="377" y="118" text-anchor="middle" class="big">=</text>
+        <text x="472" y="40" text-anchor="middle" class="big">C</text>
+        <text x="320" y="200" text-anchor="middle" class="small">7×1 + 2×6 = 19 — do that for every box, for grids with thousands of rows</text>
+      </svg>
+    </div>
+    <p>Real computer programs do this with grids that have <b>thousands</b> of rows and columns, over and over. It's the single most expensive thing a computer does when it runs an AI model.</p>
+  </section>
+
+  <section>
+    <h2>2. The trick: use smaller numbers</h2>
+    <p>Computers usually store numbers very precisely, like <mark>0.8137291</mark> — that takes a big box, 32 little switches. But you can <mark>round it</mark> down to a plain whole number like <b>104</b>, which only needs 8 switches — four times smaller. You keep a tiny note, called a <b>scale</b>, so you remember how to blow it back up later.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 190" role="img" aria-label="A big precise box holding 0.8137291 shrinks into a small box holding 104, plus a little scale note. An arrow back out gives 0.81, close to but not exactly the original.">
+        <g filter="url(#wob)">
+          <rect x="30" y="40" width="230" height="60" rx="8" class="ink f-blue"/>
+          <rect x="360" y="48" width="70" height="44" rx="8" class="ink f-green"/>
+          <rect x="360" y="110" width="110" height="34" rx="6" class="ink f-yellow"/>
+          <path d="M262,70 C300,70 320,70 358,70" class="ink s-green"/><path d="M350,63 L358,70 L350,77" class="ink s-green"/>
+          <path d="M470,127 C520,127 540,80 500,100" class="ink s-red dash"/><path d="M505,92 L500,100 L492,97" class="ink s-red dash"/>
+        </g>
+        <text x="145" y="75" text-anchor="middle" class="big">0.8137291</text>
+        <text x="145" y="30" text-anchor="middle" class="small">32 switches — very exact</text>
+        <text x="395" y="76" text-anchor="middle" class="big t-green">104</text>
+        <text x="395" y="38" text-anchor="middle" class="small">8 switches</text>
+        <text x="415" y="131" text-anchor="middle" class="small">scale: ×0.0078</text>
+        <text x="300" y="58" text-anchor="middle" class="small t-green">shrink</text>
+        <text x="555" y="75" text-anchor="middle" class="t-red">≈ 0.81</text>
+        <text x="555" y="95" text-anchor="middle" class="small">close, not exact</text>
+      </svg>
+    </div>
+    <p>Every row of grid A and every column of grid B gets its own scale note. Multiplying the small whole numbers is much faster — you fix the size back up with the scale note only once, right at the end.</p>
+  </section>
+
+  <section>
+    <h2>3. An army of tiny workers</h2>
+    <p>A graphics card doesn't have one brain — it has <b>thousands</b> of tiny workers. Each one grabs a single answer box, reads its row and its column, multiplies, adds, and writes down the answer. They all do this <mark>at the exact same time</mark>.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 260" role="img" aria-label="A 2 by 2 answer grid. A dashed arrow brings in a row from the left and another brings in a column from the top, both pointing at the highlighted bottom-right box, where a little robot sits.">
+        <g filter="url(#wob)">
+          <rect x="250" y="90" width="70" height="70" class="ink f-paper"/><rect x="320" y="90" width="70" height="70" class="ink f-paper"/>
+          <rect x="250" y="160" width="70" height="70" class="ink f-paper"/><rect x="320" y="160" width="70" height="70" class="ink f-yellow"/>
+          <path d="M110,195 H250" class="ink s-blue dash" style="stroke-width:1.8"/>
+          <path d="M242,188 L250,195 L242,202" class="ink s-blue"/>
+          <path d="M355,20 V90" class="ink s-green dash" style="stroke-width:1.8"/>
+          <path d="M348,82 L355,90 L362,82" class="ink s-green"/>
+          <path d="M450,170 C420,190 390,195 365,195" class="ink s-red dash"/>
+          <path d="M373,188 L365,195 L373,202" class="ink s-red"/>
+          <g transform="translate(440,105) scale(0.7)"><line x1="20" y1="0" x2="20" y2="10" class="ink"/><circle cx="20" cy="0" r="4" class="ink solid-yellow"/> <rect x="2" y="10" width="36" height="28" rx="6" class="ink f-purple"/> <circle cx="13" cy="23" r="4" class="ink f-paper"/><circle cx="27" cy="23" r="4" class="ink f-paper"/> <rect x="6" y="42" width="28" height="30" rx="5" class="ink f-purple"/></g>
+        </g>
+        <text x="180" y="180" text-anchor="middle" class="small">row from A</text>
+        <text x="355" y="12" text-anchor="middle" class="small">column from B</text>
+        <text x="460" y="225" text-anchor="middle" class="t-red">my answer!</text>
+      </svg>
+    </div>
+    <p>This simple plan already works — but every single worker keeps walking all the way back to slow, far-away memory for every number it needs, which wastes a lot of time.</p>
+  </section>
+
+  <section>
+    <h2>4. Share a tray instead of walking to the shelf</h2>
+    <p>Imagine the numbers live on a big shelf far across the room. If every worker walks there for every single number, that's slow. Instead, a small group of workers carries <mark>one tray of numbers</mark> to their table <b>once</b> and shares it. Much faster.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 220" role="img" aria-label="Left: one robot walks back and forth to a far shelf. Right: a group of robots shares one tray sitting right on their table.">
+        <g filter="url(#wob)">
+          <rect x="20" y="30" width="60" height="90" class="ink f-paper"/>
+          <path d="M20,55 H80 M20,80 H80 M20,105 H80" class="ink"/>
+          <g transform="translate(150,70) scale(0.75)"><line x1="20" y1="0" x2="20" y2="10" class="ink"/><circle cx="20" cy="0" r="4" class="ink solid-yellow"/> <rect x="2" y="10" width="36" height="28" rx="6" class="ink f-purple"/> <circle cx="13" cy="23" r="4" class="ink f-paper"/><circle cx="27" cy="23" r="4" class="ink f-paper"/> <rect x="6" y="42" width="28" height="30" rx="5" class="ink f-purple"/></g>
+          <path d="M100,100 C130,60 150,140 175,100" class="ink s-red dash"/><path d="M168,93 L175,100 L166,103" class="ink s-red dash"/>
+          <rect x="430" y="60" width="150" height="20" rx="4" class="ink f-yellow"/>
+          <g transform="translate(400,110) scale(0.72)"><line x1="20" y1="0" x2="20" y2="10" class="ink"/><circle cx="20" cy="0" r="4" class="ink solid-yellow"/> <rect x="2" y="10" width="36" height="28" rx="6" class="ink f-purple"/> <circle cx="13" cy="23" r="4" class="ink f-paper"/><circle cx="27" cy="23" r="4" class="ink f-paper"/> <rect x="6" y="42" width="28" height="30" rx="5" class="ink f-purple"/></g>
+          <g transform="translate(470,110) scale(0.72)"><line x1="20" y1="0" x2="20" y2="10" class="ink"/><circle cx="20" cy="0" r="4" class="ink solid-yellow"/> <rect x="2" y="10" width="36" height="28" rx="6" class="ink f-purple"/> <circle cx="13" cy="23" r="4" class="ink f-paper"/><circle cx="27" cy="23" r="4" class="ink f-paper"/> <rect x="6" y="42" width="28" height="30" rx="5" class="ink f-purple"/></g>
+          <g transform="translate(540,110) scale(0.72)"><line x1="20" y1="0" x2="20" y2="10" class="ink"/><circle cx="20" cy="0" r="4" class="ink solid-yellow"/> <rect x="2" y="10" width="36" height="28" rx="6" class="ink f-purple"/> <circle cx="13" cy="23" r="4" class="ink f-paper"/><circle cx="27" cy="23" r="4" class="ink f-paper"/> <rect x="6" y="42" width="28" height="30" rx="5" class="ink f-purple"/></g>
+          <path d="M440,80 V110 M505,80 V110 M570,80 V110" class="ink s-green"/>
+        </g>
+        <text x="50" y="22" text-anchor="middle" class="small">far shelf</text>
+        <text x="140" y="200" text-anchor="middle" class="t-red">walking... and walking...</text>
+        <text x="505" y="45" text-anchor="middle" class="small">one shared tray, right here</text>
+        <text x="505" y="200" text-anchor="middle" class="t-green">everyone just reaches over</text>
+      </svg>
+    </div>
+    <p>There's one more trick: a special move lets a worker grab <b>four</b> small numbers at once and multiply all four pairs in a single step, instead of one at a time. Four for the price of one!</p>
+  </section>
+
+  <section>
+    <h2>5. Checking the work, then racing the pros</h2>
+    <p>First we checked our shrunk-number answers against the <mark>exact answer key</mark> (done the slow, precise way) — off by about <b>3.6%</b>, which is completely normal and expected for shrunk numbers. Then we timed three teams doing the same giant multiplication:</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 230" role="img" aria-label="Three bars: solo workers is shortest, sharing a tray is about three times longer, and the professional calculator is the longest by far.">
+        <g filter="url(#wob)">
+          <rect x="190" y="40" width="22" height="40" class="ink f-red"/>
+          <rect x="190" y="110" width="66" height="40" class="ink f-green"/>
+          <rect x="190" y="180" width="420" height="40" class="ink f-blue"/>
+        </g>
+        <text x="60" y="65" class="small">solo workers</text>
+        <text x="222" y="65" class="t-red">1.9</text>
+        <text x="60" y="135" class="small">shared tray + 4-at-once</text>
+        <text x="266" y="135" class="t-green">5.7</text>
+        <text x="60" y="205" class="small">pro calculator (cuBLAS)</text>
+        <text x="618" y="205" class="t-blue">36.4</text>
+        <text x="320" y="20" text-anchor="middle" class="small">speed (higher bar = faster), on a real GPU</text>
+      </svg>
+    </div>
+    <p>Sharing the tray made our team about <b>3 times faster</b> than solo workers. The professional calculator is still way out front — it uses an even fancier trick (special "tensor core" hardware) that's a good next thing to learn.</p>
+  </section>
+
+  <section>
+    <h2>The big idea</h2>
+    <p>Shrink your numbers to save space, <mark>send an army of workers</mark> to do it all at once, share one tray instead of walking to the shelf, grab four numbers in one move — and always check your answer against the exact answer key.</p>
+  </section>
+
+  <footer class="grown-up">
+    <p><b>For grown-ups:</b> this explains the <span class="say">cuda-quant-gemm</span> project — a hand-written CUDA kernel for symmetric per-channel INT8 quantized GEMM, the primitive behind quantized LLM inference (LLM.int8(), SmoothQuant). Code: <span class="say">github.com/HW0006/cuda-quant-gemm</span>.</p>
+    <p>"Shrinking the numbers" is per-row/per-column symmetric int8 quantization (<span class="say">scale = max(|x|) / 127</span>) in <span class="say">src/quantize.cu</span>. "An army of tiny workers" is the naive kernel, one CUDA thread per output element (<span class="say">src/gemm_naive.cu</span>). "Sharing a tray" is 32×32×32 shared-memory tiling, and "four at once" is the <span class="say">__dp4a</span> intrinsic, in <span class="say">src/gemm_tiled.cu</span> — B's tile is stored transposed in shared memory so both operands pack contiguously for it. "The exact answer key" is an FP32 CPU reference in <span class="say">tests/test_correctness.cu</span> (naive and tiled agree exactly; ~3.6% quantization error vs. FP32, as expected). The race numbers are from <span class="say">bench/bench_gemm.cu</span> at size 1024 (naive 1.86 TOPS, tiled 5.72 TOPS, cuBLAS via <span class="say">cublasGemmEx</span>/<span class="say">CUBLAS_COMPUTE_32I</span> at 36.44 TOPS), measured on an NVIDIA A10 (sm_86, CUDA 12.8) — that instance has since been terminated.</p>
+  </footer>
+</main>
+
+</body></html>
